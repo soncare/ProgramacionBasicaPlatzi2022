@@ -4,7 +4,7 @@ let ataqueJugador = "";
 let ataqueMascotaEnemigo = "";
 let vidasMascota = 3;
 let vidasEnemigo = 3;
-let juegoTerminado = 0;
+let rCombate = "";
 
 function seleccionarMascotaJugador() {
      seleccionado = document.querySelector("input[name=mascota]:checked");
@@ -43,19 +43,31 @@ function seleccionarMascotaEnemigo() {
     document.getElementById("vidas-enemigo").innerHTML = vidasEnemigo;
 }
 
+function crearMensaje (){
+    let parrafo = document.createElement('p');
+    if (vidasMascota == 0 || vidasEnemigo == 0) {
+        if (vidasMascota == 0) {
+            parrafo.innerHTML = "Tu mascota atacó con " + ataqueJugador + ", la mascota del enemigo atacó con " + ataqueMascotaEnemigo + " - " + rCombate + " - Perdiste el juego";
+        }else if (vidasEnemigo == 0) {
+            parrafo.innerHTML = "Tu mascota atacó con " + ataqueJugador + ", la mascota del enemigo atacó con " + ataqueMascotaEnemigo + " - " + rCombate + " - Ganaste el juego";
+        }
+    }else {
+        parrafo.innerHTML = "Tu mascota atacó con " + ataqueJugador + ", la mascota del enemigo atacó con " + ataqueMascotaEnemigo + " - " + rCombate;
+    }
+    document.getElementById("mensajes").appendChild(parrafo);
+}
+
 function ataqueFuego() {
     if (seleccionado.id == null || seleccionado.id == "") {
         alert("Selecciona una mascota");
         return;
+    }else if (vidasMascota == 0 || vidasEnemigo == 0){
+        alert("El juego ha terminado, reinicia para jugar de nuevo");
+        return;
     }else if (seleccionado.id == "Ratigueya" || seleccionado.id == "Langostelvis" || seleccionado.id == "Pydos") {
-        if (vidasMascota == 0 || vidasEnemigo == 0) {
-            alert("El juego ha terminado, reinicia para volver a jugar");
-            juegoTerminado = 1;
-        }else{
-            ataqueJugador = "FUEGO";
-            ataqueEnemigo();
-            combate();
-        }
+        ataqueJugador = "FUEGO";
+        ataqueEnemigo();
+        combate();
     }else {
         alert("Tu mascota no puede atacar con fuego");
     }
@@ -65,15 +77,13 @@ function ataqueAgua() {
     if (seleccionado.id == null || seleccionado.id == "") {
         alert("Selecciona una mascota");
         return;
+    }else if (vidasMascota == 0 || vidasEnemigo == 0){
+        alert("El juego ha terminado, reinicia para jugar de nuevo");
+        return;
     }else if (seleccionado.id == "Hipodoge" || seleccionado.id == "Langostelvis" || seleccionado.id == "Tucapalma") {
-        if (vidasMascota == 0 || vidasEnemigo == 0) {
-            alert("El juego ha terminado, reinicia para volver a jugar");
-            juegoTerminado = 1;
-        }else{
-            ataqueJugador = "AGUA";
-            ataqueEnemigo();
-            combate();
-        }
+        ataqueJugador = "AGUA";
+        ataqueEnemigo();
+        combate();
     }else {
         alert("Tu mascota no puede atacar con Agua");
     }
@@ -83,15 +93,13 @@ function ataqueTierra() {
     if (seleccionado.id == null || seleccionado.id == "" ) {
         alert("Selecciona una mascota");
         return;
+    }else if (vidasMascota == 0 || vidasEnemigo == 0){
+        alert("El juego ha terminado, reinicia para jugar de nuevo");
+        return;
     }else if (seleccionado.id == "Capipepo" || seleccionado.id == "Tucapalma" || seleccionado.id == "Pydos") {
-        if (vidasMascota == 0 || vidasEnemigo == 0) {
-            alert("El juego ha terminado, reinicia para volver a jugar");
-            juegoTerminado = 1;
-        }else{
-            ataqueJugador = "TIERRA";
-            ataqueEnemigo();
-            combate();
-        }
+        ataqueJugador = "TIERRA";
+        ataqueEnemigo();
+        combate();
     }else {
         alert("Tu mascota no puede atacar con Tierra");
     }
@@ -124,30 +132,29 @@ function ataqueEnemigo() {
             ataqueMascotaEnemigo = "TIERRA";
         }
     }
-    document.getElementById("ataque-jugador").innerHTML = ataqueJugador;
-    document.getElementById("ataque-enemigo").innerHTML = ataqueMascotaEnemigo;
 }
 
 function combate() {
     if (ataqueJugador == ataqueMascotaEnemigo) {
-        document.getElementById("combate").innerHTML = "empate";
+       rCombate = "empate";
     } else if (ataqueJugador == "FUEGO" && ataqueMascotaEnemigo == "TIERRA") {
-        document.getElementById("combate").innerHTML = "perdió 1 vida";
-        vidasEnemigo--;
+        rCombate = "perdió 1 vida";
+        --vidasEnemigo;
         document.getElementById("vidas-enemigo").innerHTML = vidasEnemigo;
     } else if (ataqueJugador == "AGUA" && ataqueMascotaEnemigo == "FUEGO") {
-        document.getElementById("combate").innerHTML = "perdió 1 vida";
-        vidasEnemigo--;
+        rCombate = "perdió 1 vida";
+        --vidasEnemigo;
         document.getElementById("vidas-enemigo").innerHTML = vidasEnemigo;
     } else if (ataqueJugador == "TIERRA" && ataqueMascotaEnemigo == "AGUA") {
-        document.getElementById("combate").innerHTML = "perdió 1 vida";
-        vidasEnemigo--;
+        rCombate = "perdió 1 vida";
+        --vidasEnemigo;
         document.getElementById("vidas-enemigo").innerHTML = vidasEnemigo;
     } else {
-        document.getElementById("combate").innerHTML = "perdiste 1 vida";
-        vidasMascota--;
+        rCombate = "perdiste 1 vida";
+        --vidasMascota;
         document.getElementById("vidas-mascota").innerHTML = vidasMascota;
     }
+    crearMensaje();
 }
 
 let btnSelecmascota = document.getElementById("btnSelecMascota");
