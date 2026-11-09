@@ -48,8 +48,14 @@ function crearMensaje (){
     if (vidasMascota == 0 || vidasEnemigo == 0) {
         if (vidasMascota == 0) {
             parrafo.innerHTML = "Tu mascota atacó con " + ataqueJugador + ", la mascota del enemigo atacó con " + ataqueMascotaEnemigo + " - " + rCombate + " - Perdiste el juego";
+            btnFuego.disabled = true;
+            btnAgua.disabled = true;
+            btnTierra.disabled = true;
         }else if (vidasEnemigo == 0) {
             parrafo.innerHTML = "Tu mascota atacó con " + ataqueJugador + ", la mascota del enemigo atacó con " + ataqueMascotaEnemigo + " - " + rCombate + " - Ganaste el juego";
+            btnFuego.disabled = true;
+            btnAgua.disabled = true;
+            btnTierra.disabled = true;
         }
     }else {
         parrafo.innerHTML = "Tu mascota atacó con " + ataqueJugador + ", la mascota del enemigo atacó con " + ataqueMascotaEnemigo + " - " + rCombate;
@@ -60,9 +66,6 @@ function crearMensaje (){
 function ataqueFuego() {
     if (seleccionado.id == null || seleccionado.id == "") {
         alert("Selecciona una mascota");
-        return;
-    }else if (vidasMascota == 0 || vidasEnemigo == 0){
-        alert("El juego ha terminado, reinicia para jugar de nuevo");
         return;
     }else if (seleccionado.id == "Ratigueya" || seleccionado.id == "Langostelvis" || seleccionado.id == "Pydos") {
         ataqueJugador = "FUEGO";
@@ -77,9 +80,6 @@ function ataqueAgua() {
     if (seleccionado.id == null || seleccionado.id == "") {
         alert("Selecciona una mascota");
         return;
-    }else if (vidasMascota == 0 || vidasEnemigo == 0){
-        alert("El juego ha terminado, reinicia para jugar de nuevo");
-        return;
     }else if (seleccionado.id == "Hipodoge" || seleccionado.id == "Langostelvis" || seleccionado.id == "Tucapalma") {
         ataqueJugador = "AGUA";
         ataqueEnemigo();
@@ -92,9 +92,6 @@ function ataqueAgua() {
 function ataqueTierra() {
     if (seleccionado.id == null || seleccionado.id == "" ) {
         alert("Selecciona una mascota");
-        return;
-    }else if (vidasMascota == 0 || vidasEnemigo == 0){
-        alert("El juego ha terminado, reinicia para jugar de nuevo");
         return;
     }else if (seleccionado.id == "Capipepo" || seleccionado.id == "Tucapalma" || seleccionado.id == "Pydos") {
         ataqueJugador = "TIERRA";
@@ -157,6 +154,10 @@ function combate() {
     crearMensaje();
 }
 
+function reiniciarJuego() {
+    location.reload();
+}
+
 let btnSelecmascota = document.getElementById("btnSelecMascota");
 btnSelecmascota.addEventListener("click", seleccionarMascotaJugador);
 
@@ -166,3 +167,6 @@ let btnAgua = document.getElementById("btnAttackWater");
 btnAgua.addEventListener("click", ataqueAgua);
 let btnTierra = document.getElementById("btnAttackEarth");
 btnTierra.addEventListener("click", ataqueTierra);
+
+let btnRestart = document.getElementById("btnRestart");
+btnRestart.addEventListener("click", reiniciarJuego);
