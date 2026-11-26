@@ -12,32 +12,50 @@
             <h1>MokePon!</h1>
             <p>🔥 🌊 🌱</p>
         </section>
+        <h2 class="subtitle">Selecciona tu mascota</h2>
         <section id="seleccionar-mascota">
-            <h2>Selecciona tu mascota</h2>
-            <label class="tarjeta-mascota" for="Hipodoge">Hipodoge
-                <img class="icono-mascota" src="/Mokepon/img/hipopotamo.png" alt="Hipodoge">
-            </label>
-            <input type="radio" name="mascota" id="Hipodoge">
-            <label class="tarjeta-mascota" for="Capipepo">Capipepo
-                <img class="icono-mascota" src="/Mokepon/img/carpincho.png" alt="Capipepo">
-            </label>
-            <input type="radio" name="mascota" id="Capipepo">
-            <label class="tarjeta-mascota" for="Ratigueya">Ratigueya
-                <img class="icono-mascota" src="/Mokepon/img/zarigueya.png" alt="Ratigueya">
-            </label>
-            <input type="radio" name="mascota" id="Ratigueya">
-            <label class="tarjeta-mascota" for="Langostelvis">Langostelvis
-                <img class="icono-mascota" src="/Mokepon/img/langosta.png" alt="Langostelvis">
-            </label>
-            <input type="radio" name="mascota" id="Langostelvis">
-            <label class="tarjeta-mascota" for="Tucapalma">Tucapalma
-                <img class="icono-mascota" src="/Mokepon/img/foca.png" alt="Tucapalma">
-            </label>
-            <input type="radio" name="mascota" id="Tucapalma">
-            <label class="tarjeta-mascota" for="Pydos">Pydos
-                <img class="icono-mascota" src="/Mokepon/img/zorro.png" alt="Pydos">
-            </label>
-            <input type="radio" name="mascota" id="Pydos">
+            <div class="tarjeta-mascota">
+                <label for="Hipodoge">
+                    <img class="icono-mascota" src="/Mokepon/img/hipopotamo.png" alt="Hipodoge">
+                    <p>Hipodoge</p>
+                </label>
+                <input type="radio" name="mascota" id="Hipodoge">
+            </div>
+            <div class="tarjeta-mascota">
+                <label for="Capipepo">
+                    <img class="icono-mascota" src="/Mokepon/img/carpincho.png" alt="Capipepo">
+                    <p>Capipepo</p>
+                </label>
+                <input type="radio" name="mascota" id="Capipepo">
+            </div>
+            <div class="tarjeta-mascota">
+                <label for="Ratigueya">
+                    <img class="icono-mascota" src="/Mokepon/img/zarigueya.png" alt="Ratigueya">
+                    <p>Ratigueya</p>
+                </label>
+                <input type="radio" name="mascota" id="Ratigueya">
+            </div>
+            <div class="tarjeta-mascota">
+                <label for="Langostelvis">
+                    <img class="icono-mascota" src="/Mokepon/img/langosta.png" alt="Langostelvis">
+                    <p>Langostelvis</p>
+                </label>
+                <input type="radio" name="mascota" id="Langostelvis">
+            </div>
+            <div class="tarjeta-mascota">
+                <label for="Tucapalma">
+                    <img class="icono-mascota" src="/Mokepon/img/foca.png" alt="Tucapalma">
+                    <p>Tucapalma</p>
+                </label>
+                <input type="radio" name="mascota" id="Tucapalma">
+            </div>
+            <div class="tarjeta-mascota">
+                <label for="Pydos">
+                    <img class="icono-mascota" src="/Mokepon/img/zorro.png" alt="Pydos">
+                    <p>Pydos</p>
+                </label>
+                <input type="radio" name="mascota" id="Pydos">
+            </div>
             <!-- Hipodoge -> Agua
                 Capipepo -> Tierra
                 Ratigueya -> Fuego
@@ -45,8 +63,8 @@
                 Tucapalma -> Agua y Tierra
                 Pydos -> Tierra y Fuego 
             -->
-            <button id ="btnSelecMascota">Seleccionar</button>
         </section>
+        <button id ="btnSelecMascota">Seleccionar</button>
         <section id="seleccionar-ataque">
             <h2>Selecciona un ataque</h2>
             <p>Tu mascota <span id="nombre-mascota"></span> tiene <span id="vidas-mascota"></span> vidas</p>

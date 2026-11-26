@@ -1,0 +1,71 @@
+body{
+    background: linear-gradient(to right, #ffb347, #ffcc33);
+}
+
+.title {
+    font-size: 50px;
+    font-family: 'Press Start 2P', cursive;
+    text-align: center;
+    border-radius: 10px;
+    text-shadow: 2px 2px 4px #000000;
+}
+
+.title  h1{
+    margin-bottom: 0;
+}
+
+.title p{
+    margin-top: 0;
+    font-size: 50px;
+}
+
+#seleccionar-mascota {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    border: 2px solid #000;
+    border-radius: 10px;
+    box-shadow: 2px 2px 4px #000000;
+
+    width: 90%;
+    max-width: 450px;
+    margin: 0 auto;
+    padding: 0 20px 20px;
+    background: linear-gradient(to right, #50aa48, #66d85c);
+
+    font-family: 'Press Start 2P', cursive;
+}
+
+#seleccionar-mascota h2 {
+    font-size: 30px;
+    font-family: 'Press Start 2P', cursive;
+    text-align: center;
+    text-shadow: 2px 2px 4px #000000;
+}
+
+.tarjeta-mascota {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.icono-mascota {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+#btnSelecMascota{
+    margin-top: 10px;
+    background: linear-gradient(to right, #50aa48, #66d85c);
+    border: 2px solid #000;
+    border-radius: 10px;
+    box-shadow: 2px 2px 4px #000000;
+    width: 30%;
+    height: 40px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 20px;
+}
