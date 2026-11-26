@@ -5,23 +5,39 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>MokePon!</title>
         <script src="/Mokepon/js/mokepon.js" defer></script>
+        <link rel="stylesheet" href="/Mokepon/css/styles.css">
     </head>
     <body>
-        <h1>MokePon! 🔥 🌊 🌱</h1>
+        <section class="title">
+            <h1>MokePon!</h1>
+            <p>🔥 🌊 🌱</p>
+        </section>
         <section id="seleccionar-mascota">
             <h2>Selecciona tu mascota</h2>
+            <label class="tarjeta-mascota" for="Hipodoge">Hipodoge
+                <img class="icono-mascota" src="/Mokepon/img/hipopotamo.png" alt="Hipodoge">
+            </label>
             <input type="radio" name="mascota" id="Hipodoge">
-            <label for="Hipodoge">Hipodoge</label>
+            <label class="tarjeta-mascota" for="Capipepo">Capipepo
+                <img class="icono-mascota" src="/Mokepon/img/carpincho.png" alt="Capipepo">
+            </label>
             <input type="radio" name="mascota" id="Capipepo">
-            <label for="Capipepo">Capipepo</label>
+            <label class="tarjeta-mascota" for="Ratigueya">Ratigueya
+                <img class="icono-mascota" src="/Mokepon/img/zarigueya.png" alt="Ratigueya">
+            </label>
             <input type="radio" name="mascota" id="Ratigueya">
-            <label for="Ratigueya">Ratigueya</label>
+            <label class="tarjeta-mascota" for="Langostelvis">Langostelvis
+                <img class="icono-mascota" src="/Mokepon/img/langosta.png" alt="Langostelvis">
+            </label>
             <input type="radio" name="mascota" id="Langostelvis">
-            <label for="Langostelvis">Langostelvis</label>
+            <label class="tarjeta-mascota" for="Tucapalma">Tucapalma
+                <img class="icono-mascota" src="/Mokepon/img/foca.png" alt="Tucapalma">
+            </label>
             <input type="radio" name="mascota" id="Tucapalma">
-            <label for="Tucapalma">Tucapalma</label>
+            <label class="tarjeta-mascota" for="Pydos">Pydos
+                <img class="icono-mascota" src="/Mokepon/img/zorro.png" alt="Pydos">
+            </label>
             <input type="radio" name="mascota" id="Pydos">
-            <label for="Pydos">Pydos</label>
             <!-- Hipodoge -> Agua
                 Capipepo -> Tierra
                 Ratigueya -> Fuego
