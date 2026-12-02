@@ -3,82 +3,162 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#1d2b31">
+        <meta name="description" content="MokePon: elige tu mascota y combate usando fuego, agua y tierra.">
+        <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E">
         <title>MokePon!</title>
-        <script src="/Mokepon/js/mokepon.js" defer></script>
-        <link rel="stylesheet" href="/Mokepon/css/styles.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="css/styles.css">
+        <script src="js/mokepon.js" defer></script>
     </head>
     <body>
-        <section class="title">
-            <h1>MokePon!</h1>
-            <p>🔥 🌊 🌱</p>
-        </section>
-        <h2 class="subtitle">Selecciona tu mascota</h2>
-        <section id="seleccionar-mascota">
-            <div class="tarjeta-mascota">
-                <label for="Hipodoge">
-                    <img class="icono-mascota" src="/Mokepon/img/hipopotamo.png" alt="Hipodoge">
-                    <p>Hipodoge</p>
-                </label>
-                <input type="radio" name="mascota" id="Hipodoge">
-            </div>
-            <div class="tarjeta-mascota">
-                <label for="Capipepo">
-                    <img class="icono-mascota" src="/Mokepon/img/carpincho.png" alt="Capipepo">
-                    <p>Capipepo</p>
-                </label>
-                <input type="radio" name="mascota" id="Capipepo">
-            </div>
-            <div class="tarjeta-mascota">
-                <label for="Ratigueya">
-                    <img class="icono-mascota" src="/Mokepon/img/zarigueya.png" alt="Ratigueya">
-                    <p>Ratigueya</p>
-                </label>
-                <input type="radio" name="mascota" id="Ratigueya">
-            </div>
-            <div class="tarjeta-mascota">
-                <label for="Langostelvis">
-                    <img class="icono-mascota" src="/Mokepon/img/langosta.png" alt="Langostelvis">
-                    <p>Langostelvis</p>
-                </label>
-                <input type="radio" name="mascota" id="Langostelvis">
-            </div>
-            <div class="tarjeta-mascota">
-                <label for="Tucapalma">
-                    <img class="icono-mascota" src="/Mokepon/img/foca.png" alt="Tucapalma">
-                    <p>Tucapalma</p>
-                </label>
-                <input type="radio" name="mascota" id="Tucapalma">
-            </div>
-            <div class="tarjeta-mascota">
-                <label for="Pydos">
-                    <img class="icono-mascota" src="/Mokepon/img/zorro.png" alt="Pydos">
-                    <p>Pydos</p>
-                </label>
-                <input type="radio" name="mascota" id="Pydos">
-            </div>
-            <!-- Hipodoge -> Agua
-                Capipepo -> Tierra
-                Ratigueya -> Fuego
-                Langostelvis -> Agua y Fuego
-                Tucapalma -> Agua y Tierra
-                Pydos -> Tierra y Fuego 
-            -->
-        </section>
-        <button id ="btnSelecMascota">Seleccionar</button>
-        <section id="seleccionar-ataque">
-            <h2>Selecciona un ataque</h2>
-            <p>Tu mascota <span id="nombre-mascota"></span> tiene <span id="vidas-mascota"></span> vidas</p>
-            <p>La mascota <span id="nombre-enemigo"></span> de tu enemigo tiene <span id="vidas-enemigo"></span> vidas</p>
-            <P>
-                <button id="btnAttackFire">Fuego 🔥</button>
-                <button id="btnAttackWater">Agua 🌊</button>
-                <button id="btnAttackEarth">Tierra 🌱</button>
-            </P>
-        </section>
-        <section id="mensajes">
-        </section>
-        <section id="reiniciar">
-            <button id="btnRestart">Reiniciar</button>
-        </section>
+        <main class="juego">
+            <section id="pantalla-seleccion" class="pantalla">
+                <header class="cabecera">
+                    <h1 class="logo">Moke<span>Pon!</span></h1>
+                    <p class="elementos" aria-hidden="true">🔥 🌊 🌱</p>
+                    <p class="bajada">Elige tu mascota. El primero en perder sus 3 vidas, pierde el duelo.</p>
+                </header>
+
+                <h2 class="titulo-seccion">Selecciona tu mascota</h2>
+                <div id="seleccionar-mascota" class="rejilla-mascotas" role="radiogroup" aria-label="Mascotas disponibles">
+                    <label class="tarjeta-mascota">
+                        <input class="mascota-input" type="radio" name="mascota" value="Hipodoge" id="Hipodoge">
+                        <span class="tarjeta-contenido">
+                            <span class="chip chip-agua">🌊 Agua</span>
+                            <img class="icono-mascota" src="img/hipopotamo.png" alt="Hipodoge">
+                            <span class="nombre-mascota">Hipodoge</span>
+                        </span>
+                    </label>
+                    <label class="tarjeta-mascota">
+                        <input class="mascota-input" type="radio" name="mascota" value="Capipepo" id="Capipepo">
+                        <span class="tarjeta-contenido">
+                            <span class="chip chip-tierra">🌱 Tierra</span>
+                            <img class="icono-mascota" src="img/carpincho.png" alt="Capipepo">
+                            <span class="nombre-mascota">Capipepo</span>
+                        </span>
+                    </label>
+                    <label class="tarjeta-mascota">
+                        <input class="mascota-input" type="radio" name="mascota" value="Ratigueya" id="Ratigueya">
+                        <span class="tarjeta-contenido">
+                            <span class="chip chip-fuego">🔥 Fuego</span>
+                            <img class="icono-mascota" src="img/zarigueya.png" alt="Ratigueya">
+                            <span class="nombre-mascota">Ratigueya</span>
+                        </span>
+                    </label>
+                    <label class="tarjeta-mascota">
+                        <input class="mascota-input" type="radio" name="mascota" value="Langostelvis" id="Langostelvis">
+                        <span class="tarjeta-contenido">
+                            <span class="grupo-chips">
+                                <span class="chip chip-fuego">🔥 Fuego</span>
+                                <span class="chip chip-agua">🌊 Agua</span>
+                            </span>
+                            <img class="icono-mascota" src="img/langosta.png" alt="Langostelvis">
+                            <span class="nombre-mascota">Langostelvis</span>
+                        </span>
+                    </label>
+                    <label class="tarjeta-mascota">
+                        <input class="mascota-input" type="radio" name="mascota" value="Tucapalma" id="Tucapalma">
+                        <span class="tarjeta-contenido">
+                            <span class="grupo-chips">
+                                <span class="chip chip-agua">🌊 Agua</span>
+                                <span class="chip chip-tierra">🌱 Tierra</span>
+                            </span>
+                            <img class="icono-mascota" src="img/foca.png" alt="Tucapalma">
+                            <span class="nombre-mascota">Tucapalma</span>
+                        </span>
+                    </label>
+                    <label class="tarjeta-mascota">
+                        <input class="mascota-input" type="radio" name="mascota" value="Pydos" id="Pydos">
+                        <span class="tarjeta-contenido">
+                            <span class="grupo-chips">
+                                <span class="chip chip-tierra">🌱 Tierra</span>
+                                <span class="chip chip-fuego">🔥 Fuego</span>
+                            </span>
+                            <img class="icono-mascota" src="img/zorro.png" alt="Pydos">
+                            <span class="nombre-mascota">Pydos</span>
+                        </span>
+                    </label>
+                </div>
+
+                <p id="aviso-seleccion" class="aviso" role="alert" hidden></p>
+                <div class="acciones">
+                    <button id="btnSelecMascota" class="boton boton-principal" type="button">Seleccionar →</button>
+                </div>
+            </section>
+
+            <section id="pantalla-batalla" class="pantalla" hidden>
+                <header class="cabecera-batalla">
+                    <div class="ronda">
+                        <span class="ronda-etiqueta">Ronda</span>
+                        <span class="ronda-numero" id="numero-ronda">1</span>
+                    </div>
+                    <h2 class="titulo-seccion">¡A combatir!</h2>
+                    <p class="bajada bajada-corta">Fuego gana a tierra · Agua gana a fuego · Tierra gana a agua</p>
+                </header>
+
+                <div id="seleccionar-ataque">
+                    <div class="combate">
+                        <article class="combatiente combatiente-jugador" id="combatiente-jugador">
+                            <span class="rol">Tú</span>
+                            <div class="retrato">
+                                <img id="img-jugador" class="retrato-img" src="" alt="Tu mascota">
+                            </div>
+                            <h3 class="nombre-combatiente" id="nombre-jugador"></h3>
+                            <div class="tipos" id="tipos-jugador"></div>
+                            <div class="vidas">
+                                <span class="icono-vida" aria-hidden="true">❤️</span>
+                                <div class="barra-vidas" id="barra-jugador" role="progressbar" aria-label="Vidas de tu mascota" aria-valuemin="0" aria-valuemax="3" aria-valuenow="3">
+                                    <span class="relleno"></span>
+                                </div>
+                                <span class="contador-vidas" id="vidas-jugador">3/3</span>
+                            </div>
+                        </article>
+
+                        <div class="vs" aria-hidden="true">VS</div>
+
+                        <article class="combatiente combatiente-enemigo" id="combatiente-enemigo">
+                            <span class="rol">Enemigo</span>
+                            <div class="retrato">
+                                <img id="img-enemigo" class="retrato-img" src="" alt="Mascota enemiga">
+                            </div>
+                            <h3 class="nombre-combatiente" id="nombre-enemigo"></h3>
+                            <div class="tipos" id="tipos-enemigo"></div>
+                            <div class="vidas">
+                                <span class="icono-vida" aria-hidden="true">❤️</span>
+                                <div class="barra-vidas" id="barra-enemigo" role="progressbar" aria-label="Vidas de la mascota enemiga" aria-valuemin="0" aria-valuemax="3" aria-valuenow="3">
+                                    <span class="relleno"></span>
+                                </div>
+                                <span class="contador-vidas" id="vidas-enemigo">3/3</span>
+                            </div>
+                        </article>
+                    </div>
+
+                    <p class="indicacion">Elige un ataque que tu mascota domine</p>
+                    <div class="ataques">
+                        <button id="btnAttackFire" class="boton ataque btn-fuego" type="button" data-tipo="FUEGO">🔥 <span>Fuego</span></button>
+                        <button id="btnAttackWater" class="boton ataque btn-agua" type="button" data-tipo="AGUA">🌊 <span>Agua</span></button>
+                        <button id="btnAttackEarth" class="boton ataque btn-tierra" type="button" data-tipo="TIERRA">🌱 <span>Tierra</span></button>
+                    </div>
+                    <p id="aviso-ataque" class="aviso" role="status" hidden></p>
+                </div>
+
+                <section id="mensajes" class="bloque-log" aria-labelledby="titulo-log">
+                    <h3 id="titulo-log" class="titulo-log">Registro de combate</h3>
+                    <ol id="mensajes-lista" class="log-combate" aria-live="polite" aria-relevant="additions">
+                        <li class="log-vacio">Todavía no hay ataques. ¡Haz tu primer movimiento!</li>
+                    </ol>
+                </section>
+
+                <section id="resultado" class="resultado" hidden aria-live="assertive">
+                    <p id="resultado-emoji" class="resultado-emoji" aria-hidden="true"></p>
+                    <h3 id="resultado-titulo" class="resultado-titulo"></h3>
+                    <p id="resultado-detalle" class="resultado-detalle"></p>
+                    <button id="btnRestart" class="boton boton-principal" type="button">Volver a jugar ↻</button>
+                </section>
+            </section>
+        </main>
     </body>
 </html>
